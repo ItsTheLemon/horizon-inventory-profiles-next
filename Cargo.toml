@@ -1,0 +1,9 @@
+[package]
+name = "mod-ipn"
+version = "2.3.8"
+license = "AGPL-3.0"
+edition = "2024"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+log = "0.4"

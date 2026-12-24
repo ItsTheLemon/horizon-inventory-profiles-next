@@ -1,0 +1,165 @@
+id = "inventoryprofilesnext"
+name = "Inventory Profiles Next"
+version = "2.3.8"
+authors = ["blackd, jsnimda (original)", "ItsTheLemon (Horizon port)"]
+license = "AGPL-3.0"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["libipn"]
+description = "Sorts and moves items, locks slots and refills your hand when something runs out or breaks. Unofficial Horizon port of Inventory Profiles Next by blackd and jsnimda, https://codeberg.org/Inventory-Profiles-Next-Mod/IPN."
+credits = "Original mod: Inventory Profiles Next by blackd and jsnimda, https://modrinth.com/mod/inventory-profiles-next"
+homepage = "https://github.com/ItsTheLemon/horizon-inventory-profiles-next"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# What the mod asks of the game, and what the mixins below call.
+[[native.module]]
+id = "tick"
+file = "crates/horizon-client/src/game/native_hooks/client_tick_post.rs"
+name = "ipn_tick"
+source = "src/game/tick.rs"
+
+[[native.mixin]]
+id = "client_tick"
+target = "horizon_client::game::native_hooks::client_tick_post::Game<'_>::native_client_tick_post"
+kind = "HEAD"
+helper = "src/mixin/client_tick.rs"
+bindings = []
+
+# Keys, buttons and the wheel, before the game has them.
+[[native.mixin]]
+id = "window_event"
+target = "horizon_client::game::window_handler::Game<'_>::handle_window_event"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/window_event.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "event", ty = "&::winit::event::WindowEvent", value = "&event" },
+]
+
+# A click on a slot of the screen.
+[[native.mixin]]
+id = "slot_clicked"
+target = "horizon_client::game::menu_clicks::Game<'_>::click_open_inventory"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/slot_clicked.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "slot", ty = "::core::option::Option<usize>", value = "slot" },
+    { name = "button", ty = "i32", value = "button" },
+    { name = "input", ty = "horizon_client::menu::Input", value = "input" },
+]
+
+[[native.mixin]]
+id = "slot_clicked_done"
+target = "horizon_client::game::menu_clicks::Game<'_>::click_open_inventory"
+kind = "RETURN"
+helper = "src/mixin/slot_clicked_done.rs"
+bindings = [{ name = "done", ty = "bool", value = "$value" }]
+
+# A click sent to the server.
+[[native.mixin]]
+id = "before_click"
+target = "horizon_client::game::remote::Game<'_>::remote_menu_ops"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/before_click.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "ops", ty = "&[(::core::option::Option<usize>, i32, horizon_client::menu::Input)]", value = "ops" },
+]
+
+[[native.mixin]]
+id = "after_click"
+target = "horizon_client::game::remote::Game<'_>::remote_menu_ops"
+kind = "RETURN"
+helper = "src/mixin/after_click.rs"
+bindings = [
+    { name = "done", ty = "bool", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "ops", ty = "&[(::core::option::Option<usize>, i32, horizon_client::menu::Input)]", value = "ops" },
+]
+
+# A click in one's own world, and the slots of a drag.
+[[native.mixin]]
+id = "menu_ops"
+target = "horizon_client::game::menu_clicks::Game<'_>::menu_ops"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/menu_ops.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "ops", ty = "&[(::core::option::Option<usize>, i32, horizon_client::menu::Input)]", value = "ops" },
+]
+
+# A stack picked up in one's own world.
+[[native.mixin]]
+id = "add_stack"
+target = "horizon_client::game::held_items::Game<'_>::add_stack_to_inventory_with_instabuild"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/add_stack.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "stack", ty = "&ItemStack", value = "&stack" },
+    { name = "instabuild", ty = "bool", value = "instabuild" },
+]
+
+# The screen of a menu closes: the server is told.
+[[native.mixin]]
+id = "close_container"
+target = "horizon_client::game::remote::Game<'_>::remote_close_container"
+kind = "HEAD"
+helper = "src/mixin/close_container.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# The drop key on a locked slot.
+[[native.mixin]]
+id = "drop_held"
+target = "horizon_client::game::remote::Game<'_>::remote_drop"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/drop_held.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+# The colours of marked trades.
+[[native.mixin]]
+id = "trade_row"
+target = "horizon_client::game::trading::Game<'_>::draw_merchant"
+kind = "AFTER_CALL"
+selector = "batch.sprite_scaled"
+ordinal = 0
+require = 1
+result = "()"
+helper = "src/mixin/trade_row.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+]
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
