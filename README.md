@@ -14,6 +14,7 @@ A port of the Fabric mod [Inventory Profiles Next](https://modrinth.com/mod/inve
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [2.3.8-h2](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8-h2) | [inventoryprofilesnext-2.3.8-h2.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8-h2/inventoryprofilesnext-2.3.8-h2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.3.8-h1](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8-h1) | [inventoryprofilesnext-2.3.8-h1.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8-h1/inventoryprofilesnext-2.3.8-h1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.3.8-26.3-h1](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8-26.3-h1) | [inventoryprofilesnext-2.3.8-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8-26.3-h1/inventoryprofilesnext-2.3.8-26.3-h1.hmod) |
 
