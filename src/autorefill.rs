@@ -162,6 +162,10 @@ fn to_refill(m: &mut Monitor) -> Option<ItemStack> {
         return None;
     }
     let (stored, current) = (&m.stored, &m.current);
+    // Horizon's mod registry: replacing a used totem stays off on servers.
+    if stored.item.id() == "minecraft:totem_of_undying" && !mc::own_world() {
+        return None;
+    }
     let blacklist = config::AUTOREFILL_BLACKLIST.text();
     if blacklist.split(',').any(|i| i.trim() == stored.item.id()) || stored.is_empty() {
         return None;

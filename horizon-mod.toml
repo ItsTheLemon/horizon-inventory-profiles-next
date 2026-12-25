@@ -1,6 +1,6 @@
 id = "inventoryprofilesnext"
 name = "Inventory Profiles Next"
-version = "2.3.8-26.3"
+version = "2.3.8-h1"
 authors = ["blackd, jsnimda (original)", "ItsTheLemon (Horizon port)"]
 license = "AGPL-3.0"
 api = "0.2"
