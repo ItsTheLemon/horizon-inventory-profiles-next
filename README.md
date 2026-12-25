@@ -8,14 +8,14 @@ A port of the Fabric mod [Inventory Profiles Next](https://modrinth.com/mod/inve
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![A messy chest](screenshots/messy.jpg)
+![One key sorts the chest](screenshots/sort.gif)
 
 ## Download
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
-| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.3.8](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8) | [inventoryprofilesnext-2.3.8.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8/inventoryprofilesnext-2.3.8.hmod) |
-| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.3.8-26.3](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8-26.3) | [inventoryprofilesnext-2.3.8-26.3.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8-26.3/inventoryprofilesnext-2.3.8-26.3.hmod) |
+| **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.3.8-h1](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8-h1) | [inventoryprofilesnext-2.3.8-h1.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8-h1/inventoryprofilesnext-2.3.8-h1.hmod) |
+| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.3.8-26.3-h1](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/tag/v2.3.8-26.3-h1) | [inventoryprofilesnext-2.3.8-26.3-h1.hmod](https://github.com/ItsTheLemon/horizon-inventory-profiles-next/releases/download/v2.3.8-26.3-h1/inventoryprofilesnext-2.3.8-26.3-h1.hmod) |
 
 Pick the file for the Horizon build you play on. Each file works only on the build it names.
 
@@ -51,8 +51,8 @@ Inventory Profiles Next handles these chores. Press R to sort what is under your
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![The same chest after pressing R](screenshots/sorted.jpg)
-*The same chest after pressing R*
+![The same chest before and after pressing R](screenshots/before-after.jpg)
+*The same chest before and after pressing R*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
@@ -143,6 +143,7 @@ Taken in game with this port, on Minecraft 26.4.1.
 
 ## Differences from the Fabric mod
 
+- A used totem of undying is only replaced in singleplayer, not on servers. Horizon's mod registry requires this.
 - *Enable Auto Refill* and the continuous crafting checkbox start off, because some servers don't allow them. In the Fabric mod they start on.
 - *Enable Update Checks* is in the settings but does nothing. The mod does not contact the author's server.
 - The three debug screens and libIPN's demo screen are left out. There are no Controlify snap points.
